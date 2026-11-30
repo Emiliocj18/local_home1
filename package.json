@@ -5,6 +5,7 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build --configuration production --base-href /SigespERPv5/home/",
+    "build:debian": "ng build --configuration debian --base-href /SigespERPv5/home/",
     "build:pm2": "ng build --configuration production --base-href /",
     "local": "ng build --base-href /local_home/",
     "start:pm2": "serve -s dist/home -l 4200",

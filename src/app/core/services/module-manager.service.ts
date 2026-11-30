@@ -8,9 +8,18 @@ export class ModuleManagerService {
 
   private tabs: ModuleTab[] = [];
 
+  // Resuelve rutas relativas contra el origen actual; las absolutas se conservan.
+  private absolute(target: string): string {
+    if (!target) return '';
+    return /^https?:\/\//i.test(target)
+      ? target
+      : new URL(target, window.location.origin).href;
+  }
+
   // Única puerta de apertura de módulos. No registra nada si el popup se bloquea.
   public addTab(tab: ModuleTabRoute): ModuleOpenResult {
-    const href = (tab.href ?? tab.url).replace(/\/$/, '');
+    const url = this.absolute(tab.url);
+    const href = this.absolute(tab.href ?? tab.url).replace(/\/$/, '');
     const existing = this.tabs.find((open) => open.name === tab.name);
 
     if (existing && !existing.win.closed) {
@@ -23,7 +32,7 @@ export class ModuleManagerService {
       this.tabs = this.tabs.filter((open) => open.name !== tab.name);
     }
 
-    const win = window.open(tab.url, '_blank');
+    const win = window.open(url, '_blank');
     if (!win) {
       return 'blocked';
     }

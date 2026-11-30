@@ -48,6 +48,20 @@ describe('ModuleManagerService', () => {
     expect(win.location.href).toBe('http://localhost:4201/auth/close');
   });
 
+  it('H-T10 resuelve una ruta relativa contra el origen actual', () => {
+    const win = fakeWindow();
+    const open = vi.spyOn(window, 'open').mockReturnValue(win as unknown as Window);
+
+    service.addTab({
+      name: 'SSS',
+      url: '/SigespERPv5/seguridad',
+      href: '/SigespERPv5/seguridad',
+    });
+
+    const expected = new URL('/SigespERPv5/seguridad', window.location.origin).href;
+    expect(open).toHaveBeenCalledWith(expected, '_blank');
+  });
+
   it('H-T05 con la pestaña abierta devuelve focused y no duplica', () => {
     const win = fakeWindow();
     const open = vi.spyOn(window, 'open').mockReturnValue(win as unknown as Window);

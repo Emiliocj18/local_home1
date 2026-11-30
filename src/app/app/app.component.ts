@@ -94,9 +94,7 @@ export class AppComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.imgSrc = environment.production ?
-      window.location.origin + '/' + environment.carpeta + '/assets/foto_personal/' :
-      environment.href + '/assets/foto_personal/'
+    this.imgSrc = environment.href + '/assets/foto_personal/';
   }
 
   private applyUsuario(usuario: MUsuario) {
