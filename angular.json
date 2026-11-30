@@ -29,7 +29,7 @@
               "sweetalert2"
             ],
             "outputPath": {
-              "base": "dist/localhost",
+              "base": "dist/home",
               "browser": ""
             },
             "index": "src/index.html",
@@ -38,11 +38,12 @@
             "assets": [
               "src/favicon.ico",
               "src/assets",
+              "src/serve.json",
               "src/.htaccess",
               "src/web.config"
             ],
             "styles": [
-              "./node_modules/material-icons/iconfont/material-icons.css",
+              "./node_modules/material-icons/iconfont/filled.css",
               "src/styles.scss"
             ],
             "scripts": [],

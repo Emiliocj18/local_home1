@@ -154,7 +154,7 @@ body {
 }
 
 // ==========================================================================
-// Clases legacy del shell/home (Material). Se conservan hasta la Parte 2.
+// Clases legacy del shell/home. Solo se conservan las que siguen en uso.
 // ==========================================================================
 .mainColor {
   color: white;
@@ -162,61 +162,9 @@ body {
   background-size: cover;
 }
 
-.mainColorText {
-  color: #073763 !important;
-  background: white !important;
-}
-
-.secondaryColor {
-  background: #094d8c;
-  color: white;
-}
-
 .title {
   font-weight: 600;
   font-size: 18px;
-}
-
-.flex {
-  display: flex;
-  flex-wrap: wrap;
-}
-
-.justify-content-center {
-  justify-content: center;
-}
-
-.align-items-center {
-  align-items: center;
-}
-
-.pageContent {
-  padding: 15px 60px;
-}
-
-.pageContentSmall {
-  padding: 15px 60px 15px 15px;
-}
-
-.cardTitle {
-  @extend .secondaryColor;
-  margin: -16px -16px 16px !important;
-  padding: 16px;
-  border-radius: 5px 5px 0px 0px;
-  text-align: center;
-  h2 {
-    margin: 0;
-  }
-}
-
-.sigesp-snackbar-error {
-  --mdc-snackbar-container-color: #c62828;
-  --mdc-snackbar-supporting-text-color: #ffffff;
-}
-
-.sigesp-snackbar-success {
-  --mdc-snackbar-container-color: #2e7d32;
-  --mdc-snackbar-supporting-text-color: #ffffff;
 }
 
 /* ==========================================================================

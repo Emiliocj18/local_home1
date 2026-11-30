@@ -4,8 +4,10 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build  --output-hashing=none --configuration production --base-href /SigespERPv3/home/",
-    "local": "ng build  --output-hashing=none --base-href /local_home/",
+    "build": "ng build --configuration production --base-href /SigespERPv5/home/",
+    "build:pm2": "ng build --configuration production --base-href /",
+    "local": "ng build --base-href /local_home/",
+    "start:pm2": "serve -s dist/home -l 4200",
     "test": "ng test",
     "lint": "ng lint"
   },

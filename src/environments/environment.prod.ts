@@ -17,8 +17,9 @@ export const environment = {
   carpeta: carpeta_base,
   sistema:sistema,
   fuentes_php:fuentes_php,
-  // TODO-MIGRACION: cambiar por la URL del backend NestJS desplegado (HTTPS).
-  apiUrl: "http://localhost:3000",
+  // Backend NestJS (sigesp-backend) en el mismo host que el home, puerto 3000.
+  // Si la API queda en otro host o detrás de un proxy en /api, cambiar esta línea.
+  apiUrl: `${window.location.protocol}//${window.location.hostname}:3000`,
   // SSO hacia los modulos SIGESP: desactivado hasta que existan los modulos destino.
   // TODO(SSO): activar cuando existan los modulos destino.
   //   1. Implementar en Nest: GET /auth/session y POST /auth/handoff/exchange.

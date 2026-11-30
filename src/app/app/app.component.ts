@@ -88,11 +88,6 @@ export class AppComponent implements OnInit {
     });
   }
 
-  @HostListener('window:beforeunload', ['$event'])
-  beforeUnloadHander(event) {
-    return false;
-  }
-
   @HostListener('window:unload', ['$event'])
   unloadHandler(event) {
     this.tabManager.closeAll();

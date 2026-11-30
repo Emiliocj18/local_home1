@@ -4,5 +4,5 @@
     RewriteCond %{REQUEST_FILENAME} -l [OR]
     RewriteCond %{REQUEST_FILENAME} -d
     RewriteRule ^.*$ - [NC,L]
-    RewriteRule ^(.*) /SigespERPv3/home/index.html [NC,L]
+    RewriteRule ^(.*) /SigespERPv5/home/index.html [NC,L]
 </IfModule> 
