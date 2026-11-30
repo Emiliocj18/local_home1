@@ -1,23 +1,41 @@
-<div class="surface-card group flex h-full flex-col items-center justify-between p-5 text-center transition"
+<button
+  type="button"
+  class="surface-card group relative flex h-full flex-col items-start overflow-hidden p-6 text-left font-sans
+         transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
   [ngClass]="mantenimiento
     ? 'cursor-default opacity-60'
-    : 'cursor-pointer hover:border-brand-500 hover:shadow-card focus-within:ring-2 focus-within:ring-brand-500'"
-  (click)="abrirModulo()"
-  (keydown.enter)="abrirModulo()"
-  (keydown.space)="abrirModulo(); $event.preventDefault()"
-  role="button"
-  tabindex="0"
-  [attr.aria-label]="nombre">
-  <span class="grid h-16 w-16 place-items-center rounded-2xl"
-    [ngClass]="mantenimiento ? 'bg-slate-100 text-slate-400' : 'bg-brand-50 text-brand-700'">
+    : 'cursor-pointer hover:-translate-y-1.5 hover:border-brand-500/30 hover:shadow-xl hover:shadow-brand-500/10'"
+  [attr.aria-disabled]="mantenimiento"
+  [attr.aria-label]="nombre"
+  (click)="abrirModulo()">
+
+  <!-- Acento superior degradado al hover -->
+  <span class="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-brand-600 to-accent-400
+               transition-transform duration-300 group-hover:scale-x-100"></span>
+
+  <span class="grid h-16 w-16 place-items-center rounded-2xl transition-colors duration-300"
+    [ngClass]="mantenimiento
+      ? 'bg-slate-100 text-slate-400'
+      : 'bg-brand-50 text-brand-700 ring-1 ring-inset ring-transparent group-hover:bg-brand-100 group-hover:ring-brand-500/20'">
     <span class="material-icons text-[40px]">{{ icono }}</span>
   </span>
-  <h6 class="mt-4 text-sm font-semibold"
-    [ngClass]="mantenimiento ? 'text-slate-400' : 'text-slate-700'">{{ nombre }}</h6>
+
+  <h6 class="mt-5 text-sm font-bold transition-colors duration-300"
+    [ngClass]="mantenimiento ? 'text-slate-400' : 'text-slate-900 group-hover:text-brand-600'">{{ nombre }}</h6>
+
   @if (mantenimiento) {
     <span data-testid="badge-mantenimiento"
       class="mt-3 rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
       Mantenimiento
     </span>
+  } @else {
+    <span class="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-medium text-slate-400
+                 transition-colors duration-300 group-hover:text-brand-600">
+      Abrir módulo
+      <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+        fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+      </svg>
+    </span>
   }
-</div>
+</button>
