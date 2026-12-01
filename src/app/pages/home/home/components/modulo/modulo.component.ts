@@ -1,4 +1,5 @@
 import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { resolveModuleIcon } from '@core/data/module-icons';
 import { ModuleManagerService } from '@core/services/module-manager.service';
 import { ToastService } from '@shared/components/toast/toast.service';
 
@@ -27,6 +28,10 @@ export class ModuloComponent {
 
   public get mantenimiento(): boolean {
     return this.url === null;
+  }
+
+  public get iconSrc(): string | null {
+    return resolveModuleIcon(this.codigo);
   }
 
   // La tarjeta no conoce window.open: solo delega y traduce el resultado.

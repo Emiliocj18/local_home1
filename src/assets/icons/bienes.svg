@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bienes (SBN) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 175">
+  <path fill="#56AAFF" d="M90 14l74 34-74 34L16 48z"/>
+  <path fill="#D9DCE1" d="M90 82L16 48v72l74 34z"/>
+  <path fill="#0070B7" d="M90 82l74-34v72l-74 34z"/>
+  <rect x="40" y="96" width="34" height="22" rx="4" fill="#FFFFFF" opacity=".85"/>
+</svg>

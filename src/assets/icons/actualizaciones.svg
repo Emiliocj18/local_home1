@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gestor de Actualizaciones (INS) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <path fill="#0070B7" d="M66 16h28v44h34L80 118 32 60h34z"/>
+  <rect x="20" y="126" width="120" height="18" rx="9" fill="#56AAFF"/>
+</svg>

@@ -1,6 +1,6 @@
 <button
   type="button"
-  class="surface-card group relative flex h-full flex-col items-start overflow-hidden p-6 text-left font-sans
+  class="surface-card group relative flex h-full w-full flex-col items-start overflow-hidden p-6 text-left font-sans
          transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
   [ngClass]="mantenimiento
     ? 'cursor-default opacity-60'
@@ -15,27 +15,35 @@
 
   <span class="grid h-16 w-16 place-items-center rounded-2xl transition-colors duration-300"
     [ngClass]="mantenimiento
-      ? 'bg-slate-100 text-slate-400'
-      : 'bg-brand-50 text-brand-700 ring-1 ring-inset ring-transparent group-hover:bg-brand-100 group-hover:ring-brand-500/20'">
-    <span class="material-icons text-[40px]">{{ icono }}</span>
+      ? 'bg-slate-100'
+      : 'bg-slate-50 ring-1 ring-inset ring-slate-100 group-hover:bg-brand-50 group-hover:ring-brand-500/20'">
+    @if (iconSrc) {
+      <img [src]="iconSrc" alt="" loading="lazy" class="h-10 w-10 object-contain"
+        [class.grayscale]="mantenimiento" [class.opacity-60]="mantenimiento" />
+    } @else {
+      <span class="material-icons text-[40px]"
+        [ngClass]="mantenimiento ? 'text-slate-400' : 'text-brand-700'">{{ icono }}</span>
+    }
   </span>
 
-  <h6 class="mt-5 text-sm font-bold transition-colors duration-300"
-    [ngClass]="mantenimiento ? 'text-slate-400' : 'text-slate-900 group-hover:text-brand-600'">{{ nombre }}</h6>
+  <span class="mt-5 line-clamp-2 min-h-10 text-sm font-bold leading-5 transition-colors duration-300"
+    [ngClass]="mantenimiento ? 'text-slate-400' : 'text-slate-900 group-hover:text-brand-600'">{{ nombre }}</span>
 
-  @if (mantenimiento) {
-    <span data-testid="badge-mantenimiento"
-      class="mt-3 rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-      Mantenimiento
-    </span>
-  } @else {
-    <span class="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-medium text-slate-400
-                 transition-colors duration-300 group-hover:text-brand-600">
-      Abrir módulo
-      <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-        fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-      </svg>
-    </span>
-  }
+  <div class="mt-auto flex min-h-6 items-end pt-4">
+    @if (mantenimiento) {
+      <span data-testid="badge-mantenimiento"
+        class="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+        Mantenimiento
+      </span>
+    } @else {
+      <span class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-400
+                   transition-colors duration-300 group-hover:text-brand-600">
+        Abrir módulo
+        <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+          fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg>
+      </span>
+    }
+  </div>
 </button>
