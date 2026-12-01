@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter, HostListener, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 
 @Component({
@@ -8,20 +8,11 @@ import { Router } from '@angular/router';
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
-export class ToolbarComponent implements OnInit {
+export class ToolbarComponent {
 
   constructor(
     private router: Router
   ) { }
-
-  @HostListener('window:scroll', ['$event']) // for window scroll events
-  onScroll(event) {
-    if (window.scrollY < 70) {
-      this.offset = window.scrollY;
-    } else {
-      this.offset = 70;
-    }
-  }
 
   @Input() public mostrarCrear: boolean = true;
   @Input() public mostrarGuardar: boolean = true;
@@ -42,16 +33,6 @@ export class ToolbarComponent implements OnInit {
   @Output() public borrar = new EventEmitter<boolean>();
   @Output() public buscar = new EventEmitter<boolean>();
   @Output() public imprimir = new EventEmitter<boolean>();
-
-  public offset: number = 0;
-
-  ngOnInit() {
-    if (window.scrollY < 70) {
-      this.offset = window.scrollY;
-    } else {
-      this.offset = 70;
-    }
-  }
 
   public emitNew(){
     this.crear.emit(true)

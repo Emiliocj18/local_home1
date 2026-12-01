@@ -52,3 +52,24 @@
     [desabilitarImprimir]="true"
   ></toolbar>
 }
+
+<!--
+  OPCIÓN B (probar si la opción A no convence): barra horizontal de acciones
+  dentro de la tarjeta, en lugar de la toolbar fija a la derecha.
+
+  Para activarla:
+    1. Comentar o eliminar el <toolbar> de arriba.
+    2. Descomentar este bloque.
+    3. Quitar `padding-right: 2.5rem` de profile.component.scss.
+
+<div class="mt-4 flex flex-wrap items-center justify-end gap-2">
+  <button type="button"
+    class="btn-primary"
+    (click)="save()"
+    [disabled]="user.identification == null || saving">
+    <span class="material-icons text-[18px]">save</span>
+    Guardar
+  </button>
+</div>
+-->
+

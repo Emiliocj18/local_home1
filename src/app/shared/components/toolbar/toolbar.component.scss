@@ -10,6 +10,7 @@
   box-shadow: 0 10px 30px rgb(15 23 42 / .10);
   position: fixed;
   right: 0;
+  top: 7rem; /* 112px: deja 48px libres bajo el header (64px) */
   border-top-left-radius: 0.75rem;
   border-bottom-left-radius: 0.75rem;
   overflow: hidden;
