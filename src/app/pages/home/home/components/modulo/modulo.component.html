@@ -1,6 +1,6 @@
 <button
   type="button"
-  class="surface-card group relative flex h-full w-full flex-col items-start overflow-hidden p-6 text-left font-sans
+  class="surface-card group relative flex h-full w-full flex-col items-start overflow-hidden p-5 text-left font-sans
          transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
   [ngClass]="mantenimiento
     ? 'cursor-default opacity-60'
@@ -26,10 +26,10 @@
     }
   </span>
 
-  <span class="mt-5 line-clamp-2 min-h-10 text-sm font-bold leading-5 transition-colors duration-300"
+  <span class="mt-4 line-clamp-2 min-h-10 text-sm font-bold leading-5 transition-colors duration-300"
     [ngClass]="mantenimiento ? 'text-slate-400' : 'text-slate-900 group-hover:text-brand-600'">{{ nombre }}</span>
 
-  <div class="mt-auto flex min-h-6 items-end pt-4">
+  <div class="mt-auto flex min-h-6 items-end pt-2">
     @if (mantenimiento) {
       <span data-testid="badge-mantenimiento"
         class="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
