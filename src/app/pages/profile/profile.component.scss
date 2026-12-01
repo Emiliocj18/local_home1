@@ -3,3 +3,44 @@
   /* Opción A: reserva el ancho de la toolbar fija (48px) a la derecha. */
   padding-right: 2.5rem;
 }
+
+/* Opción B (barra horizontal) — comentada mientras se usa la A.
+   Descomentar junto con el bloque de la opción B del template.
+
+.tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: none;
+  color: var(--color-brand-700, #1d4ed8);
+  cursor: pointer;
+  transition: background 0.2s ease-out, color 0.2s ease-out;
+
+  &:hover:not(:disabled) {
+    background: rgb(37 99 235 / 0.08);
+  }
+
+  &:disabled {
+    color: #cbd5e1;
+    cursor: not-allowed;
+  }
+}
+
+.tool-btn--primary {
+  background: var(--color-brand-600, #2563eb);
+  color: #ffffff;
+
+  &:hover:not(:disabled) {
+    background: var(--color-brand-700, #1d4ed8);
+  }
+
+  &:disabled {
+    background: #e2e8f0;
+    color: #94a3b8;
+  }
+}
+*/

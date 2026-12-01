@@ -42,6 +42,41 @@
   </section>
 }
 
+<!--
+  OPCIÓN B (barra horizontal de acciones) — comentada; se prefiere la A.
+  Para volver:
+    1. Comentar el bloque de la opción A.
+    2. Descomentar este bloque.
+    3. Comentar `padding-right: 2.5rem` en profile.component.scss.
+
+@if (form && user) {
+  <div class="mt-4 flex flex-wrap items-center justify-end">
+    <div class="flex items-center gap-1 rounded-xl border border-slate-200/80 bg-white p-1.5 shadow-sm">
+      <button type="button" class="tool-btn" disabled aria-label="Crear">
+        <span class="material-icons">note_add</span>
+      </button>
+      <button type="button" class="tool-btn tool-btn--primary" (click)="save()"
+        [disabled]="user.identification == null || saving" aria-label="Guardar">
+        <span class="material-icons">save</span>
+      </button>
+      <button type="button" class="tool-btn" disabled aria-label="Borrar">
+        <span class="material-icons">delete</span>
+      </button>
+      <button type="button" class="tool-btn" disabled aria-label="Buscar">
+        <span class="material-icons">search</span>
+      </button>
+      <button type="button" class="tool-btn" disabled aria-label="Imprimir">
+        <span class="material-icons">print</span>
+      </button>
+      <a routerLink="/home" class="tool-btn" aria-label="Salir">
+        <span class="material-icons">power_settings_new</span>
+      </a>
+    </div>
+  </div>
+}
+-->
+
+<!-- OPCIÓN A: toolbar fija a la derecha -->
 @if (form && user) {
   <toolbar
     (guardar)="save()"
@@ -52,24 +87,4 @@
     [desabilitarImprimir]="true"
   ></toolbar>
 }
-
-<!--
-  OPCIÓN B (probar si la opción A no convence): barra horizontal de acciones
-  dentro de la tarjeta, en lugar de la toolbar fija a la derecha.
-
-  Para activarla:
-    1. Comentar o eliminar el <toolbar> de arriba.
-    2. Descomentar este bloque.
-    3. Quitar `padding-right: 2.5rem` de profile.component.scss.
-
-<div class="mt-4 flex flex-wrap items-center justify-end gap-2">
-  <button type="button"
-    class="btn-primary"
-    (click)="save()"
-    [disabled]="user.identification == null || saving">
-    <span class="material-icons text-[18px]">save</span>
-    Guardar
-  </button>
-</div>
--->
 
