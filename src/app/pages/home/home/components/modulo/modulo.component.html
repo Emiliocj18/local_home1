@@ -1,10 +1,10 @@
 <button
   type="button"
-  class="surface-card group relative flex h-full w-full flex-col items-start overflow-hidden p-5 text-left font-sans
+  class="surface-card relative flex h-full w-full flex-col items-start overflow-hidden border-slate-100 p-5 text-left font-sans shadow-sm
          transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
   [ngClass]="mantenimiento
-    ? 'cursor-default opacity-60'
-    : 'cursor-pointer hover:-translate-y-1.5 hover:border-brand-500/30 hover:shadow-xl hover:shadow-brand-500/10'"
+    ? 'cursor-default'
+    : 'group cursor-pointer hover:-translate-y-1.5 hover:border-brand-500/40 hover:shadow-card-hover'"
   [attr.aria-disabled]="mantenimiento"
   [attr.aria-label]="nombre"
   (click)="abrirModulo()">
@@ -16,7 +16,7 @@
   <span class="grid h-16 w-16 place-items-center rounded-2xl transition-colors duration-300"
     [ngClass]="mantenimiento
       ? 'bg-slate-100'
-      : 'bg-slate-50 ring-1 ring-inset ring-slate-100 group-hover:bg-brand-50 group-hover:ring-brand-500/20'">
+      : 'bg-slate-50 ring-1 ring-inset ring-slate-100 group-hover:bg-brand-50 group-hover:ring-brand-500/40'">
     @if (iconSrc) {
       <img [src]="iconSrc" alt="" loading="lazy" class="h-10 w-10 object-contain"
         [class.grayscale]="mantenimiento" [class.opacity-60]="mantenimiento" />

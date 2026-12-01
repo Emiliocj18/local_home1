@@ -1,0 +1,7 @@
+/*
+ * Orden de capas del proyecto.
+ * Debe cargarse antes que src/styles.scss: si el orden se declara cuando
+ * `utilities` ya existe, las capas nuevas se añaden al final y los
+ * componentes pasan a ganar a las utilidades de Tailwind.
+ */
+@layer theme, base, components, utilities;

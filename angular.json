@@ -43,6 +43,7 @@
               "src/web.config"
             ],
             "styles": [
+              "src/layers.css",
               "./node_modules/material-icons/iconfont/filled.css",
               "src/styles.scss"
             ],

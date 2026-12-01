@@ -12,7 +12,7 @@
    ========================================================================== */
 
 // --- Tailwind 4 sin preflight --------------------------------------------
-@layer theme, base, components, utilities;
+// El orden de capas vive en src/layers.css (se carga antes que este archivo).
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 @source "./**/*.{html,ts}";
@@ -40,6 +40,11 @@
   --color-glass-field: #475569;
 
   --shadow-card: 0 1px 2px rgb(15 23 42 / .05), 0 10px 30px rgb(15 23 42 / .06);
+  --shadow-card-hover:
+    0 2px 4px rgb(15 23 42 / .06),
+    0 24px 40px -16px rgb(15 23 42 / .30),
+    0 0 0 1px rgb(37 99 235 / .25),
+    0 0 28px -2px rgb(37 99 235 / .55);
   --shadow-glass: 0 30px 90px rgb(2 6 23 / .55);
   --shadow-glow-brand: 0 0 24px -2px var(--color-brand-500);
 
