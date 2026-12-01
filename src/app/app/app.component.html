@@ -1,32 +1,31 @@
 @if (!isAuthRoute()) {
   @if (usuario) {
     <div class="min-h-screen bg-slate-50 lg:flex">
-      <!-- Sidebar rail (navy) -->
-      <aside class="fixed inset-y-0 left-0 z-40 flex w-[72px] flex-col bg-navy-950 text-white transition-transform duration-200 lg:static lg:translate-x-0"
+      <!-- Sidebar (navy) -->
+      <aside class="fixed inset-y-0 left-0 z-40 flex w-40 flex-col overflow-hidden border-r border-white/5 bg-navy-900 text-white transition-transform duration-200 lg:static lg:translate-x-0"
              [class.translate-x-full]="!sidebarOpen()">
-        <div class="flex h-16 items-center justify-center border-b border-white/10">
-          <img src="assets/img/sigesp/logofblanco.png" alt="SIGESP" class="h-8 w-auto" />
+        <div class="flex h-16 shrink-0 items-center justify-start border-b border-white/10 px-6">
+          <img src="assets/img/sigesp/logoplateado.png" alt="SIGESP" class="h-10 w-auto" />
         </div>
-        <p class="px-3 py-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-400">Navegación</p>
-        <nav class="flex flex-col gap-1 px-2">
+        <nav class="flex flex-col gap-1 px-3 py-3" aria-label="Navegación">
           @for (r of rutas; track r.name) {
             @if (!r.externalLink) {
-              <a class="group flex w-full flex-col items-center gap-1 rounded-xl px-0 py-3 text-slate-300 transition hover:bg-white/10 hover:text-white"
+              <a class="group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-300 transition hover:bg-white/10 hover:text-white"
                  [routerLink]="r.url"
-                 routerLinkActive="bg-white/10 text-white"
+                 routerLinkActive="bg-white/10 text-white ring-1 ring-inset ring-brand-500/25"
                  [attr.aria-label]="r.name"
                  [title]="r.name">
                 <span class="material-icons text-[22px]">{{ r.icon }}</span>
-                <span class="text-[10px] font-medium">{{ r.name }}</span>
+                <span class="truncate">{{ r.name }}</span>
               </a>
             } @else {
               <button type="button"
-                class="group flex w-full flex-col items-center gap-1 rounded-xl px-0 py-3 text-slate-300 transition hover:bg-white/10 hover:text-white"
+                class="group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-300 transition hover:bg-white/10 hover:text-white"
                 [attr.aria-label]="r.name"
                 [title]="r.name"
                 (click)="openModule(r)">
                 <span class="material-icons text-[22px]">{{ r.icon }}</span>
-                <span class="text-[10px] font-medium">{{ r.name }}</span>
+                <span class="truncate">{{ r.name }}</span>
               </button>
             }
           }
