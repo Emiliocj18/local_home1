@@ -53,20 +53,25 @@
             <h1 class="text-lg font-bold tracking-tight text-slate-900">{{ pageTitle() }}</h1>
           </div>
           <div class="ml-auto flex items-center gap-3">
-            <div class="flex items-center gap-2">
+            <div class="hidden text-right leading-tight sm:block">
+              <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Empresa</p>
+              <p class="max-w-[180px] truncate text-xs font-medium text-slate-600" [title]="titulo">{{ titulo }}</p>
+            </div>
+
+            <span class="hidden h-8 w-px bg-slate-200 sm:block"></span>
+
+            <div class="flex items-center gap-2.5">
               @if (usuario.foto) {
                 <img [src]="imgSrc + usuario.foto" alt="{{ nombre }}"
                   class="h-9 w-9 rounded-full border border-slate-200 object-cover" />
               } @else {
-                <span class="grid h-9 w-9 place-items-center rounded-full bg-navy-900 text-sm font-semibold text-white">
+                <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-navy-900 text-sm font-semibold text-white">
                   {{ (nombre || '?').charAt(0) }}
                 </span>
               }
-              <div class="text-right leading-tight">
-                <p class="text-sm font-semibold text-slate-900">{{ nombre }}</p>
-                <p class="text-xs text-slate-500">{{ titulo }}</p>
-              </div>
+              <p class="truncate text-sm font-semibold text-slate-900">{{ nombre }}</p>
             </div>
+
             <button type="button"
               class="btn-ghost"
               aria-label="Salir"
