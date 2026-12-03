@@ -4,6 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "start:proxy": "ng serve --configuration proxy --port 4200",
     "build": "ng build --configuration production --base-href /SigespERPv5/home/",
     "build:debian": "ng build --configuration debian --base-href /SigespERPv5/home/",
     "build:pm2": "ng build --configuration production --base-href /",

@@ -57,6 +57,17 @@
               "optimization": false,
               "sourceMap": true
             },
+            "proxy": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.proxy.ts"
+                }
+              ],
+              "baseHref": "/SigespERPv5/home/",
+              "optimization": false,
+              "sourceMap": true
+            },
             "production": {
               "fileReplacements": [
                 {
@@ -124,6 +135,11 @@
             },
             "development": {
               "buildTarget": "SIGESPv3:build:development"
+            },
+            "proxy": {
+              "buildTarget": "SIGESPv3:build:proxy",
+              "servePath": "/SigespERPv5/home/",
+              "host": "127.0.0.1"
             }
           }
         },
